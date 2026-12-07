@@ -1527,19 +1527,21 @@ export function AlunosPageClient({ alunos, planos, tenantId, stats, temFinanceir
   };
 
   return (
-    <section className="space-y-5">
+    // pb no celular: o botão flutuante (+) não cobre o WhatsApp da última linha
+    <section className="space-y-5 pb-16 sm:pb-0">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
+      <div className="flex items-start justify-between gap-3 sm:items-center">
+        <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">Academia</p>
           <h1 className="font-display mt-1 text-2xl font-bold uppercase tracking-tight text-white">Alunos</h1>
-          <p className="mt-1 text-sm text-muted">Seus alunos organizados — um alô no WhatsApp a um clique.</p>
+          <p className="mt-1 hidden text-sm text-muted sm:block">Seus alunos organizados — um alô no WhatsApp a um clique.</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
+          {/* Importar CSV é tarefa de computador; no celular só ocupa espaço */}
           <button
             type="button"
             onClick={() => setModalImportarAberto(true)}
-            className="inline-flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-sm font-medium text-muted transition hover:text-foreground"
+            className="hidden items-center gap-2 rounded-xl border border-line px-3 py-2 text-sm font-medium text-muted transition hover:text-foreground sm:inline-flex"
           >
             <Upload size={14} />
             Importar CSV
@@ -1547,7 +1549,7 @@ export function AlunosPageClient({ alunos, planos, tenantId, stats, temFinanceir
           <button
             type="button"
             onClick={() => setModalAberto(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand/90"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand/90"
           >
             <Plus size={15} />
             Novo aluno
@@ -1556,64 +1558,65 @@ export function AlunosPageClient({ alunos, planos, tenantId, stats, temFinanceir
       </div>
 
       {/* Pra fazer hoje — relacionamento manual */}
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {/* Aniversariantes da semana */}
-        <div className="rounded-2xl border border-line bg-surface/60 p-4">
-          <div className="flex items-center gap-2">
-            <Cake size={14} className="text-muted" />
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Aniversariantes</p>
+        <div className="rounded-2xl border border-line bg-surface/60 p-3 sm:p-4">
+          <div className="flex items-start gap-2 sm:items-center">
+            <Cake size={14} className="hidden shrink-0 text-muted sm:block" />
+            <p className="text-[10px] font-semibold uppercase leading-tight tracking-wider text-muted sm:text-[11px]">Aniversariantes</p>
             {aniversariantes.length > 0 && (
-              <span className="ml-auto h-1.5 w-1.5 rounded-full" style={{ background: "var(--warning-text)" }} />
+              <span className="ml-auto mt-1 h-1.5 w-1.5 shrink-0 rounded-full sm:mt-0" style={{ background: "var(--warning-text)" }} />
             )}
           </div>
-          <p className="font-display mt-2.5 text-[28px] font-bold leading-none tabular-nums text-white">
+          <p className="font-display mt-2 text-[22px] sm:mt-2.5 sm:text-[28px] font-bold leading-none tabular-nums text-white">
             {aniversariantes.length}
           </p>
-          <p className="mt-1.5 text-[11px] text-muted">na semana · mande os parabéns</p>
+          <p className="mt-1.5 hidden text-[11px] text-muted sm:block">na semana · mande os parabéns</p>
         </div>
 
         {/* Novos este mês — clicável, filtra a lista */}
         <button
           type="button"
           onClick={() => setFiltroStatus(filtroStatus === "NOVO" ? "todos" : "NOVO")}
-          className={`rounded-2xl border bg-surface/60 p-4 text-left transition hover:border-white/15 ${
+          className={`rounded-2xl border bg-surface/60 p-3 text-left sm:p-4 transition hover:border-white/15 ${
             filtroStatus === "NOVO" ? "border-brand/40" : "border-line"
           }`}
         >
-          <div className="flex items-center gap-2">
-            <UserPlus size={14} className="text-muted" />
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Novos este mês</p>
+          <div className="flex items-start gap-2 sm:items-center">
+            <UserPlus size={14} className="hidden shrink-0 text-muted sm:block" />
+            <p className="text-[10px] font-semibold uppercase leading-tight tracking-wider text-muted sm:text-[11px]">Novos este mês</p>
             {totais.NOVO > 0 && (
-              <span className="ml-auto h-1.5 w-1.5 rounded-full" style={{ background: "var(--accent)" }} />
+              <span className="ml-auto mt-1 h-1.5 w-1.5 shrink-0 rounded-full sm:mt-0" style={{ background: "var(--accent)" }} />
             )}
           </div>
-          <p className="font-display mt-2.5 text-[28px] font-bold leading-none tabular-nums text-white">
+          <p className="font-display mt-2 text-[22px] sm:mt-2.5 sm:text-[28px] font-bold leading-none tabular-nums text-white">
             {totais.NOVO}
           </p>
-          <p className="mt-1.5 text-[11px] text-muted">
+          <p className="mt-1.5 hidden text-[11px] text-muted sm:block">
             {filtroStatus === "NOVO" ? "filtrando · clique p/ limpar" : "dê as boas-vindas · filtrar"}
           </p>
         </button>
 
         {/* PAR-Q pendente */}
-        <div className="rounded-2xl border border-line bg-surface/60 p-4">
-          <div className="flex items-center gap-2">
-            <FileText size={14} className="text-muted" />
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">PAR-Q pendente</p>
+        <div className="rounded-2xl border border-line bg-surface/60 p-3 sm:p-4">
+          <div className="flex items-start gap-2 sm:items-center">
+            <FileText size={14} className="hidden shrink-0 text-muted sm:block" />
+            <p className="text-[10px] font-semibold uppercase leading-tight tracking-wider text-muted sm:text-[11px]">PAR-Q pendente</p>
             {parqPendentes.length > 0 && (
-              <span className="ml-auto h-1.5 w-1.5 rounded-full" style={{ background: "var(--warning-text)" }} />
+              <span className="ml-auto mt-1 h-1.5 w-1.5 shrink-0 rounded-full sm:mt-0" style={{ background: "var(--warning-text)" }} />
             )}
           </div>
-          <p className="font-display mt-2.5 text-[28px] font-bold leading-none tabular-nums text-white">
+          <p className="font-display mt-2 text-[22px] sm:mt-2.5 sm:text-[28px] font-bold leading-none tabular-nums text-white">
             {parqPendentes.length}
           </p>
-          <p className="mt-1.5 text-[11px] text-muted">avaliação não assinada</p>
+          <p className="mt-1.5 hidden text-[11px] text-muted sm:block">avaliação não assinada</p>
         </div>
       </div>
 
       {/* Segmentos + busca */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex flex-wrap gap-1 rounded-xl border border-line bg-surface/60 p-1">
+        {/* Celular: abas numa linha só, com rolagem lateral (antes quebravam em 3 linhas) */}
+        <div className="flex w-full gap-1 overflow-x-auto rounded-xl border border-line bg-surface/60 p-1 [scrollbar-width:none] sm:w-auto sm:flex-wrap [&::-webkit-scrollbar]:hidden">
           {[
             { key: "todos",        label: "Todos",        count: totais.todos,         danger: false },
             { key: "ATIVO",        label: "Ativos",       count: totais.ATIVO,         danger: false },
@@ -1629,7 +1632,7 @@ export function AlunosPageClient({ alunos, planos, tenantId, stats, temFinanceir
               key={key}
               type="button"
               onClick={() => setFiltroStatus(key)}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                 filtroStatus === key
                   ? danger
                     ? "bg-red-500/15 text-red-400"
@@ -1648,7 +1651,7 @@ export function AlunosPageClient({ alunos, planos, tenantId, stats, temFinanceir
             </button>
           ))}
         </div>
-        <div className="relative ml-auto min-w-[220px] flex-1 sm:flex-none">
+        <div className="relative w-full sm:ml-auto sm:w-auto sm:min-w-[220px]">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
           <input
             className="w-full rounded-xl border border-line bg-surface/60 py-2.5 pl-9 pr-4 text-sm text-white placeholder-muted focus:border-brand/50 focus:outline-none"
@@ -1672,15 +1675,18 @@ export function AlunosPageClient({ alunos, planos, tenantId, stats, temFinanceir
       ) : (
         <div className="overflow-hidden rounded-2xl border border-line bg-surface/60">
           {/* Header da tabela */}
-          <div className="flex items-center gap-3 border-b border-line/50 bg-white/[0.015] px-5 py-3 text-[10.5px] font-semibold uppercase tracking-wider text-muted">
+          <div className="flex items-center gap-2.5 border-b border-line/50 bg-white/[0.015] px-3.5 py-3 text-[10.5px] font-semibold uppercase tracking-wider text-muted sm:gap-3 sm:px-5">
             {sortHeader("Aluno", "nome", "flex flex-1")}
             <span className="hidden w-24 md:block">Plano</span>
             {sortHeader("Aluno desde", "desde", "hidden w-24 lg:flex")}
             {sortHeader("Aniversário", "aniversario", "hidden w-28 lg:flex")}
             <span className="hidden flex-1 xl:block">Observação</span>
             {temFinanceiro && sortHeader("Mensalidade", "vencimento", "hidden w-36 lg:flex")}
-            <span className="w-24">Status</span>
-            <span className="w-14 text-right">Whats</span>
+            {/* Celular/tablet: no lugar do Status entra o vencimento, ordenável
+                (pedido da Anna: cobrar pelo celular, subindo os mais vencidos) */}
+            {temFinanceiro && sortHeader("Vencimento", "vencimento", "flex w-[6.5rem] lg:hidden")}
+            <span className={`w-24 ${temFinanceiro ? "hidden lg:block" : ""}`}>Status</span>
+            <span className="w-9 text-right sm:w-14">Whats</span>
           </div>
 
           <div className="divide-y divide-line/30">
@@ -1694,35 +1700,49 @@ export function AlunosPageClient({ alunos, planos, tenantId, stats, temFinanceir
                   : st === "ATIVO"
                     ? { t: "Ativo", c: "var(--success-text)", bg: "rgba(37,211,102,.10)" }
                     : { t: st === "SUSPENSO" ? "Suspenso" : "Inativo", c: "var(--text-tertiary)", bg: "rgba(255,255,255,.05)" };
+              const fora = st === "INATIVO" || st === "SUSPENSO";
+              const mens = mensalidadeInfo(matriculaAtiva?.dataVencimento);
+              const statusChip = (
+                <span
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium"
+                  style={{ color: chip.c, background: chip.bg }}
+                >
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: chip.c }} />
+                  {chip.t}
+                </span>
+              );
 
               return (
                 <div
                   key={aluno.id}
                   onClick={() => setAlunoSelecionadoId(aluno.id)}
-                  className="flex cursor-pointer items-center gap-3 px-5 py-3 transition hover:bg-white/[0.02]"
+                  className="flex cursor-pointer items-center gap-2.5 px-3.5 py-3 transition hover:bg-white/[0.02] sm:gap-3 sm:px-5"
                 >
                   {/* Aluno */}
-                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
                     {aluno.fotoUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={aluno.fotoUrl}
                         alt={aluno.nome}
-                        className="h-9 w-9 shrink-0 rounded-lg object-cover"
+                        className="h-8 w-8 shrink-0 rounded-lg object-cover sm:h-9 sm:w-9"
                       />
                     ) : (
-                      <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${avatarColor(aluno.nome)}`}>
+                      <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold sm:h-9 sm:w-9 sm:text-xs ${avatarColor(aluno.nome)}`}>
                         {avatarInitials(aluno.nome)}
                       </div>
                     )}
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="truncate text-sm font-medium text-white">{aluno.nome}</span>
+                        {/* No celular o nome quebra em até 2 linhas em vez de cortar */}
+                        <span className="line-clamp-2 text-sm font-medium leading-snug text-white sm:line-clamp-none sm:truncate">
+                          {aluno.nome}
+                        </span>
                         {ehNovo(matriculaAtiva?.dataInicio ?? aluno.createdAt) && (
-                          <span className="rounded-full bg-brand/15 px-1.5 py-0.5 text-[9px] font-semibold text-brand">novo</span>
+                          <span className="shrink-0 rounded-full bg-brand/15 px-1.5 py-0.5 text-[9px] font-semibold text-brand">novo</span>
                         )}
                       </div>
-                      <span className="font-mono text-[11px] text-muted">{aluno.telefone}</span>
+                      <span className="block truncate whitespace-nowrap font-mono text-[11px] text-muted">{aluno.telefone}</span>
                     </div>
                   </div>
 
@@ -1762,17 +1782,16 @@ export function AlunosPageClient({ alunos, planos, tenantId, stats, temFinanceir
                       {(() => {
                         // Aluno inativo/suspenso não "deve" mensalidade — não faz
                         // sentido mostrar "Vencido há Xd" em vermelho pra ele.
-                        if (st === "INATIVO" || st === "SUSPENSO") {
+                        if (fora) {
                           return <span className="font-mono text-[12px] text-muted">—</span>;
                         }
-                        const info = mensalidadeInfo(matriculaAtiva?.dataVencimento);
                         return (
                           <>
-                            <span className="font-mono text-[12px] font-semibold" style={{ color: info.cor }}>
-                              {info.texto}
+                            <span className="font-mono text-[12px] font-semibold" style={{ color: mens.cor }}>
+                              {mens.texto}
                             </span>
-                            {info.sub && (
-                              <span className="block font-mono text-[10px] text-muted">{info.sub}</span>
+                            {mens.sub && (
+                              <span className="block font-mono text-[10px] text-muted">{mens.sub}</span>
                             )}
                           </>
                         );
@@ -1780,19 +1799,30 @@ export function AlunosPageClient({ alunos, planos, tenantId, stats, temFinanceir
                     </div>
                   )}
 
+                  {/* Celular/tablet: vencimento no lugar do status. Inativo/suspenso
+                      não deve mensalidade, então ali continua o chip de status. */}
+                  {temFinanceiro && (
+                    <div className="w-[6.5rem] lg:hidden">
+                      {fora ? (
+                        statusChip
+                      ) : (
+                        <>
+                          <span className="block whitespace-nowrap font-mono text-[11.5px] font-semibold leading-tight" style={{ color: mens.cor }}>
+                            {mens.texto}
+                          </span>
+                          {mens.sub && (
+                            <span className="block whitespace-nowrap font-mono text-[10px] text-muted">{mens.sub}</span>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  )}
+
                   {/* Status */}
-                  <div className="w-24">
-                    <span
-                      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium"
-                      style={{ color: chip.c, background: chip.bg }}
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full" style={{ background: chip.c }} />
-                      {chip.t}
-                    </span>
-                  </div>
+                  <div className={`w-24 ${temFinanceiro ? "hidden lg:block" : ""}`}>{statusChip}</div>
 
                   {/* WhatsApp */}
-                  <div className="flex w-14 justify-end" onClick={(e) => e.stopPropagation()}>
+                  <div className="flex w-9 justify-end sm:w-14" onClick={(e) => e.stopPropagation()}>
                     <a
                       href={`https://wa.me/${aluno.telefone.replace(/\D/g, "")}`}
                       target="_blank"
@@ -1810,7 +1840,7 @@ export function AlunosPageClient({ alunos, planos, tenantId, stats, temFinanceir
           </div>
 
           {/* Footer */}
-          <div className="border-t border-line/30 px-5 py-2.5 text-xs text-muted">
+          <div className="border-t border-line/30 px-3.5 py-2.5 text-xs text-muted sm:px-5">
             Mostrando {alunosFiltrados.length} de {alunos.length} alunos
             {" · ordenado por "}
             {{ nome: "nome", desde: "aluno desde", aniversario: "aniversário", vencimento: "vencimento" }[sortKey]}
